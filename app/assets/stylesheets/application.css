@@ -8,3 +8,5 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Import Bootstrap CSS directly from CDN in the HTML head instead */

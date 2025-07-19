@@ -1,0 +1,21 @@
+/*
+ * Bootstrap custom overrides
+ * The main Bootstrap CSS is loaded from CDN in the HTML head
+ */
+
+/* Custom Bootstrap overrides can go here */
+body {
+  padding-top: 60px;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+/* Fix for responsive navbar */
+@media (max-width: 767px) {
+  .navbar-collapse {
+    border-top: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
