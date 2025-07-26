@@ -15,23 +15,55 @@
 <dt></dt>
 
 <dd><%= image_tag(@image.picture.url, size: "300x300") if @image.picture? %></dd>
+<hr>
+<!-- Likes Section -->
+<div class="likes-section">
+  <% if user_signed_in? %>
+    <% if @image.likes.exists?(user: current_user) %>
+      <%= button_to "Unlike", image_like_path(@image, @image.likes.find_by(user: current_user)), data: { turbo_method: :delete, confirm: t('.confirm', default: t("helpers.links.confirm", default: 'Are you sure?')) }, class: "btn btn-warning" %>
+    <% else %>
+      <%= button_to "Like", image_likes_path(@image), method: :post, class: "btn btn-success" %>
+    <% end %>
+  <% else %>
+    <p><em>Login to like this photo.</em></p>
+  <% end %>
+  <p><strong><%= @image.likes.count %></strong> Likes</p>
+</div>
+<hr>
+<!-- Comments Section -->
+<h3>Comments</h3>
+
+<% if user_signed_in? %>
+  <%= form_with(model: [@image, Comment.new], local: true) do |f| %>
+    <div class="form-group">
+      <%= f.text_area :content, class: "form-control", rows: 3, placeholder: "Add a comment..." %>
+    </div>
+    <%= f.submit "Post Comment", class: "btn btn-primary" %>
+  <% end %>
+<% else %>
+  <p><em>Login to comment on this photo.</em></p>
+<% end %>
+
+<% @image.comments.each do |comment| %>
+  <div class="comment mt-2">
+    <p><strong><%= comment.user.email %>:</strong> <%= comment.content %></p>
+    <small><%= time_ago_in_words(comment.created_at) %> ago</small>
+  </div>
+<% end %>
 
 </dl>
 
 <%= link_to t('.back', :default => t("helpers.links.back")),
-
 images_path, :class => 'btn btn-default' %>
 
-<%= link_to t('.edit', :default => t("helpers.links.edit")),
+<% if user_signed_in? && @image.user == current_user %>
+  <%= link_to t('.edit', :default => t("helpers.links.edit")),
+  edit_image_path(@image), :class => 'btn btn-default' %>
 
-edit_image_path(@image), :class => 'btn btn-default' %>
+  <%= button_to t('.destroy', default: "Delete Image"),
+    image_path(@image),
+    method: :delete,
+    data: { confirm: 'Are you sure you want to delete this image?' },
+    class: 'btn btn-danger' %>
+<% end %>
 
-<%= link_to t('.destroy', :default => t("helpers.links.destroy")),
-
-image_path(@image),
-
-:method => 'delete',
-
-:data => { :confirm => t('.confirm', :default => t("helpers.links.confirm", :default => 'Are you sure?')) },
-
-:class => 'btn btn-danger' %>

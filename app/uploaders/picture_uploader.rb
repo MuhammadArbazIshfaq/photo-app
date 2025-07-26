@@ -1,8 +1,8 @@
 class PictureUploader < CarrierWave::Uploader::Base
   # Include RMagick, MiniMagick, or Vips support:
   # include CarrierWave::RMagick
-  include CarrierWave::MiniMagick
-  process resize_to_fit: [300, 300]
+  # include CarrierWave::MiniMagick
+  # process resize_to_fit: [300, 300]
   # include CarrierWave::Vips
 
   # Choose what kind of storage to use for this uploader:

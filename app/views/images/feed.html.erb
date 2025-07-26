@@ -1,0 +1,49 @@
+<h1 class="text-center my-4">Photo Feed</h1>
+
+<div class="feed-container">
+  <% @images.each do |image| %>
+    <div class="feed-card">
+      <!-- User info -->
+      <div class="feed-user">
+        <i class="fa fa-user-circle"></i>
+        <span><%= image.user.email.split('@').first.capitalize %></span>
+        <%= link_to "View Profile", user_path(image.user), class: "btn btn-link" %>
+      </div>
+      
+      <!-- Image -->
+      <div class="feed-image">
+        <%= link_to image_tag(image.picture.url, class: "feed-photo"), image_path(image) %>
+      </div>
+
+      <!-- Likes -->
+      <div class="feed-likes">
+        <% if user_signed_in? %>
+          <% if image.likes.exists?(user: current_user) %>
+            <%= button_to "❤️ Unlike", image_like_path(image, image.likes.find_by(user: current_user)), method: :delete, class: "btn btn-like unlike" %>
+          <% else %>
+            <%= button_to "🤍 Like", image_likes_path(image), method: :post, class: "btn btn-like like" %>
+          <% end %>
+        <% else %>
+          <p><em>Login to like this photo.</em></p>
+        <% end %>
+        <p><%= image.likes.count %> Likes</p>
+      </div>
+
+      <!-- Comments -->
+      <div class="feed-comments">
+        <% image.comments.limit(2).each do |comment| %>
+          <p><strong><%= comment.user.email.split('@').first %>:</strong> <%= comment.content %></p>
+        <% end %>
+
+        <% if user_signed_in? %>
+          <%= form_with(model: [image, Comment.new], local: true, class: "comment-form") do |f| %>
+            <%= f.text_field :content, placeholder: "Add a comment...", class: "comment-input" %>
+            <%= f.submit "Post", class: "btn btn-comment" %>
+          <% end %>
+        <% else %>
+          <p><em>Login to comment.</em></p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,9 +1,9 @@
 class Image < ApplicationRecord
   belongs_to :user
-  has_many :images
   mount_uploader :picture, PictureUploader
   validate  :picture_size
-
+  has_many :likes, dependent: :destroy
+  has_many :comments, dependent: :destroy
   private
 
   def picture_size
