@@ -1,11 +1,16 @@
 Rails.application.routes.draw do
   get "users/show"
   devise_for :users , controllers: { registrations: 'registration' }
- authenticated :user do
+  
+  # Default root route for unauthenticated users
+  root 'welcome#index'
+  
+  # Conditional roots for different user states
+  authenticated :user do
     root to: 'images#feed', as: :authenticated_root
   end
 
-  # When the user is NOT logged in → go to index
+  # When the user is NOT logged in → go to welcome index (this is now the default root)
   unauthenticated do
     root to: 'welcome#index', as: :unauthenticated_root
   end
@@ -13,6 +18,9 @@ Rails.application.routes.draw do
   resources :images do
     resources :likes, only: [:create, :destroy]
     resources :comments, only: [:create]
+    collection do
+      get :feed
+    end
   end
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

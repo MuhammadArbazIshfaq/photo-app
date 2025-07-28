@@ -7,21 +7,17 @@
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <%= link_to "PhotoApp", user_signed_in? ? authenticated_root_path : unauthenticated_root_path, class: "navbar-brand brand-animated" %>
+      <%= link_to "PhotoApp", user_signed_in? ? feed_images_path : root_path, class: "navbar-brand brand-animated" %>
 
     </div>
 
     <!-- Navbar Links -->
     <div class="collapse navbar-collapse" id="navbar-collapse">
       <ul class="nav navbar-nav">
-        if 
         <% if user_signed_in? %>
-        <li><%= link_to "Add Image", new_image_path, class: "nav-link-custom" %></li>
-
+          <li><%= link_to "Add Image", new_image_path, class: "nav-link-custom" %></li>
           <li><%= link_to current_user.email, user_path(current_user), class: "nav-link-custom" %></li>
-
         <% end %>
-
       </ul>
 
       <!-- Right User Section -->

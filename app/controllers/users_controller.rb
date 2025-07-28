@@ -1,12 +1,10 @@
 class UsersController < ApplicationController
+  before_action :authenticate_user!
+  
   def show
     @user = User.find(params[:id])
-    if @user&.images.empty?
-      redirect_to root_path, alert: "User not found."
-
-    else
-    @images = @user.images.includes(:likes, :comments)
-    end
-
+    @images = @user.images.includes(:likes, :comments).order(created_at: :desc)
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: "User not found."
   end
 end
